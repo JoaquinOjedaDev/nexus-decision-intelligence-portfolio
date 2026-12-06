@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore recommended orders, demand forecasts, and supply scenarios in NEXUS.">
+  <meta name="theme-color" content="#122b28">
+  <title>NEXUS | Replenishment plan</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./workspace.css?v=2">
+  <script src="./workspace-snapshot.js?v=3" defer></script>
+  <script src="./workspace.js?v=3" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to plan</a>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <span class="wordmark">NEXUS</span>
+      <a class="source-link" href="https://github.com/JoaquinOjedaDev/nexus-decision-intelligence-portfolio">Source code</a>
+    </div>
+  </header>
+
+  <main id="main" class="frame" tabindex="-1">
+    <section class="plan" aria-labelledby="plan-title">
+      <div>
+        <h1 id="plan-title">Replenishment plan</h1>
+        <p class="plan-description" id="plan-description"></p>
+      </div>
+      <div class="budget-panel">
+        <h2>Purchase budget</h2>
+        <p class="budget-value"><strong id="purchase-total">…</strong> <span id="budget-total"></span></p>
+        <div class="budget-track" aria-hidden="true"><span id="budget-fill"></span></div>
+        <p class="budget-caption" id="budget-left"></p>
+      </div>
+    </section>
+
+    <noscript><p>Enable JavaScript to view the plan.</p></noscript>
+
+    <div class="analysis-grid">
+      <section id="recommendation" class="panel" aria-labelledby="recommendation-title" tabindex="-1">
+        <div class="section-head">
+          <h2 id="recommendation-title">Recommended order</h2>
+          <label class="picker" for="item">Product and location
+            <select id="item"></select>
+          </label>
+        </div>
+        <dl class="order-facts" aria-live="polite">
+          <div class="order-quantity"><dt>Order quantity</dt><dd id="quantity">…</dd></div>
+          <div><dt>On hand</dt><dd id="inventory">…</dd></div>
+          <div><dt>Purchase estimate</dt><dd id="purchase">…</dd></div>
+          <div><dt>Supplier and lead time</dt><dd id="supplier">…</dd></div>
+        </dl>
+        <div class="forecast">
+          <div class="section-head">
+            <h3>Daily demand forecast</h3>
+            <p class="legend"><span>Forecast range</span> <span>Median</span></p>
+          </div>
+          <p class="chart-unit" aria-hidden="true">Units per day</p>
+          <div class="forecast-grid" aria-hidden="true">
+            <div class="chart-axis" id="chart-axis"></div>
+            <div>
+              <div class="chart" id="chart"></div>
+              <div class="chart-dates" id="chart-dates"></div>
+            </div>
+          </div>
+          <details>
+            <summary>View daily forecast</summary>
+            <table>
+              <thead><tr><th scope="col">Date</th><th scope="col">P10</th><th scope="col">Median</th><th scope="col">P90</th></tr></thead>
+              <tbody id="forecast-values"></tbody>
+            </table>
+          </details>
+        </div>
+      </section>
+
+      <section id="scenarios" class="panel" aria-labelledby="scenarios-title" tabindex="-1">
+        <h2 id="scenarios-title">Plan-wide scenarios</h2>
+        <p class="scenario-insight" id="scenario-insight"></p>
+        <p class="chart-unit">Average operating cost</p>
+        <ul class="scenarios" id="scenario-values" aria-label="Scenario operating costs and fill rates"></ul>
+        <p class="section-note">Operating costs include expedited supply.</p>
+      </section>
+    </div>
+
+    <section id="workflow" class="panel workflow" aria-labelledby="workflow-title" tabindex="-1">
+      <div>
+        <h2 id="workflow-title">Order history</h2>
+        <p class="section-note" id="audit-order"></p>
+      </div>
+      <div id="audit-record" hidden>
+        <ol class="events" id="audit-events"></ol>
+        <dl class="audit-facts">
+          <div><dt>Order reference</dt><dd id="execution">…</dd></div>
+          <div><dt>Received</dt><dd id="received">…</dd></div>
+          <div><dt>Demand observed</dt><dd id="observed">…</dd></div>
+        </dl>
+      </div>
+      <p class="history-empty" id="history-empty" hidden>No order recorded for this selection.</p>
+    </section>
+  </main>
+</body>
+</html>
